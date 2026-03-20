@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>Generate AI Quiz</h2>
+    <form method="POST">
+        Topic: <input type="text" name="topic" required><br>
+        No of Questions: <input type="number" name="questions" required><br>
+        Timer (seconds): <input type="number" name="timer" required><br>
+        <input type="submit" value="Generate Quiz">
+    </form>
+    <a href="/">Home</a>
+</div>
+</body>
+</html>

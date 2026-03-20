@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>Quiz Result</h2>
+    <p>Your Score: {{ score }} / {{ total }}</p>
+
+    {% if passed %}
+        <p style="color:green;">Congratulations! You passed.</p>
+        <form action="/certificate" method="POST">
+            <input type="hidden" name="score" value="{{ score }}">
+            <input type="hidden" name="total" value="{{ total }}">
+            <input type="submit" value="Download Certificate" class="btn">
+        </form>
+    {% else %}
+        <p style="color:red;">You did not pass. Please reattempt the quiz.</p>
+    {% endif %}
+
+    <a href="/" class="btn">Home</a>
+</div>
+</body>
+</html>

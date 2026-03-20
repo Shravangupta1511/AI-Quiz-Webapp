@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fail Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>Quiz Result</h2>
+    <p>Your Score: {{ score }} / {{ total }}</p>
+    <p style="color:red;">You did not pass. Please reattempt the quiz.</p>
+    <a href="/">Home</a>
+</div>
+</body>
+</html>

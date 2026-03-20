@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leaderboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Leaderboard</h2>
+
+    <table border="1">
+
+        <tr>
+            <th>User</th>
+            <th>Score</th>
+        </tr>
+
+        {% for s in scores %}
+
+        <tr>
+            <td>{{ s.username }}</td>
+            <td>{{ s.score }} / {{ s.total }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/" class="btn">Home</a>
+
+</div>
+
+</body>
+</html>

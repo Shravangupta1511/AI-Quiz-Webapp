@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>AI Quiz</h2>
+
+    <!-- Progress -->
+    <div id="progress"></div>
+
+    <!-- Timer -->
+    <div id="timer">Time Left: {{ timer }}</div>
+
+    <!-- Timer Bar -->
+    <div id="timerBar">
+        <div id="timerFill"></div>
+    </div>
+
+    <!-- Question -->
+    <h3 id="question"></h3>
+
+    <!-- Options -->
+    <div id="options"></div>
+
+    <br>
+
+    <button onclick="nextQuestion()" class="btn">Next</button>
+
+</div>
+
+<!-- Hidden Form -->
+<form id="resultForm" action="/result" method="POST" style="display:none;">
+    <input type="hidden" name="score" id="scoreInput">
+    <input type="hidden" name="total" id="totalInput">
+</form>
+
+<script>
+
+let quizData = {{ quiz | tojson | safe }};
+
+let currentQuestion = 0;
+let score = 0;
+let remainingTime = {{ timer }};
+
+document.getElementById("totalInput").value = quizData.length;
+
+function loadQuestion() {
+
+    if (currentQuestion >= quizData.length) {
+        document.getElementById("scoreInput").value = score;
+        document.getElementById("resultForm").submit();
+        return;
+    }
+
+    let q = quizData[currentQuestion];
+
+    // Progress
+    document.getElementById("progress").innerText =
+        "Question " + (currentQuestion + 1) + " / " + quizData.length;
+
+    // Question
+    document.getElementById("question").innerText = q.question;
+
+    // Options
+    let html = "";
+
+    for (let i = 0; i < q.options.length; i++) {
+        html += `
+        <div class="option">
+            <label>
+                <input type="radio" name="ans" value="${i}">
+                ${q.options[i]}
+            </label>
+        </div>
+        `;
+    }
+
+    document.getElementById("options").innerHTML = html;
+
+    // Option click animation
+    let labels = document.querySelectorAll("#options label");
+
+    labels.forEach((lbl) => {
+        lbl.onclick = () => {
+            labels.forEach(l => l.classList.remove("selected"));
+            lbl.classList.add("selected");
+        };
+    });
+}
+
+function nextQuestion() {
+
+    let radios = document.getElementsByName("ans");
+    let selected = -1;
+
+    for (let r of radios) {
+        if (r.checked) {
+            selected = parseInt(r.value);
+        }
+    }
+
+    let labels = document.querySelectorAll("#options label");
+
+    labels.forEach(l => l.style.background = "");
+
+    let correct = quizData[currentQuestion].answer;
+
+    // Check answer
+    if (selected === correct) {
+        score++;
+        labels[selected].style.background = "#8cff98"; // green
+    } else {
+        if (selected != -1) {
+            labels[selected].style.background = "#ff9e9e"; // red
+        }
+        labels[correct].style.background = "#8cff98"; // correct
+    }
+
+    setTimeout(() => {
+        currentQuestion++;
+        loadQuestion();
+    }, 800);
+}
+
+// Load first question
+loadQuestion();
+
+// Timer
+const timerInterval = setInterval(() => {
+
+    remainingTime--;
+
+    document.getElementById("timer").innerText =
+        "Time Left: " + remainingTime + " sec";
+
+    // Timer progress bar
+    let percent = (remainingTime / {{ timer }}) * 100;
+    document.getElementById("timerFill").style.width = percent + "%";
+
+    if (remainingTime <= 0) {
+        clearInterval(timerInterval);
+        document.getElementById("scoreInput").value = score;
+        document.getElementById("resultForm").submit();
+    }
+
+}, 1000);
+
+</script>
+
+</body>
+</html>

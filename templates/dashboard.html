@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Your Quiz History</h2>
+
+    <table border="1">
+
+        <tr>
+            <th>Score</th>
+            <th>Total</th>
+            <th>Action</th>
+        </tr>
+
+        {% for s in scores %}
+
+        <tr>
+            <td>{{ s.score }}</td>
+            <td>{{ s.total }}</td>
+            <td>
+                <a href="/delete_score/{{ s.id }}" 
+                   onclick="return confirm('Delete this score?')" 
+                   class="btn">
+                   Delete
+                </a>
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/" class="btn">Home</a>
+
+</div>
+
+</body>
+</html>
